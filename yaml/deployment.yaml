@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myasdf-deployment
+  labels:
+    app: myasdf
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myasdf
+  template:
+    metadata:
+      labels:
+        app: myasdf
+    spec:
+      containers:
+      - name: myasdf
+        image: nginx:1.21
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: myasdf-service
+spec:
+  selector:
+    app: myasdf
+  ports:
+  - port: 80
+    targetPort: 80
+  type: LoadBalancer

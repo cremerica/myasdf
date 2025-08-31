@@ -1,0 +1,10 @@
+openapi: 3.0.1
+info:
+  title: myasdf
+  x-cortex-tag: myasdf
+  x-cortex-git:
+    github:
+      repository: cremerica/myasdf
+  x-cortex-custom-metadata:
+    cortex-template-version: 0.1
+    cortex-generated-timestamp: 2025-08-31T21:14:26.189540451
